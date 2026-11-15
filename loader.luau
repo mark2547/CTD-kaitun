@@ -1,13 +1,3 @@
--- ===== CTD loader (host this on GitHub) =====
--- Put this file in a PUBLIC GitHub repo. Users run:
---
---   getgenv().Key = "CTD-XXXX-XXXX-XXXX"
---   loadstring(game:HttpGet("https://raw.githubusercontent.com/<user>/<repo>/main/loader.luau"))()
---
--- It reads the key from getgenv().Key, locks it to the device (HWID), asks your
--- Cloudflare Worker to validate, and runs the real script it returns.
--- Contains NO secret — safe to be public. The real check happens on the Worker.
-
 local KEY = tostring(getgenv().Key or "")
 local URL = "https://ctd-loader.okyfjtr.workers.dev/load"
 
