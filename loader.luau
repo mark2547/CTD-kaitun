@@ -2,7 +2,7 @@ local KEY = tostring(getgenv().Key or "")
 local URL = "https://ctd-loader.okyfjtr.workers.dev/load"
 
 if KEY == "" then
-	warn("[CTD] put a line  getgenv().Key = \"CTD-....\"  ABOVE the loadstring line")
+	warn("[CTD] put a line  getgenv().Key = \"KEY-....\"  ABOVE the loadstring line")
 	return
 end
 
@@ -17,7 +17,10 @@ local res = req({
 	Url = URL,
 	Method = "POST",
 	Headers = { ["Content-Type"] = "application/json" },
-	Body = game:GetService("HttpService"):JSONEncode({ key = KEY, hwid = HWID }),
+	Body = game:GetService("HttpService"):JSONEncode({
+		key = KEY, hwid = HWID,
+		place = tostring(game.PlaceId), universe = tostring(game.GameId),
+	}),
 })
 
 if not res or res.StatusCode ~= 200 then
